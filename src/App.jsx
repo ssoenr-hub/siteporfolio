@@ -2,7 +2,6 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import Sidebar from './components/Sidebar';
-import Cursor from './components/Cursor';
 import EntryGate from './components/EntryGate';
 import Home from './pages/Home';
 import ProjectPage from './pages/ProjectPage';
@@ -25,7 +24,6 @@ function ScrollToTop() {
 
 export default function App() {
   const { pathname } = useLocation();
-  // Only show gate on root path (deep links bypass it)
   const isRoot = pathname === '/';
   const [showGate, setShowGate] = useState(() => isRoot && EntryGate.shouldShow());
 
@@ -46,7 +44,6 @@ export default function App() {
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
-        <Cursor />
       </div>
     </>
   );

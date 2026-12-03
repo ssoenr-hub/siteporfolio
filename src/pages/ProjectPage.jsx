@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import Signature from '../components/Signature';
 import PhotoGrid from '../components/PhotoGrid';
 import FybCatalog from '../components/project/FybCatalog';
 import MultiShoot from '../components/project/MultiShoot';
@@ -13,7 +14,9 @@ export default function ProjectPage() {
   useEffect(() => {
     if (!project) return;
     document.title = `${project.tileTitle} · Azashoots`;
-    return () => { document.title = 'Idrolle Enrique — Photographe & vidéaste · Azashoots'; };
+    return () => {
+      document.title = 'Idrolle Enrique — Photographe & vidéaste · Azashoots';
+    };
   }, [project]);
 
   if (!project) return <Navigate to="/" replace />;
@@ -23,57 +26,67 @@ export default function ProjectPage() {
 
   return (
     <article className="proj">
-      <header className="proj__head">
-        <motion.p
-          className="proj__kicker"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          {project.kicker}
-        </motion.p>
+      <motion.div
+        className="proj__lead"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <img src={project.cover} alt={project.tileTitle} loading="eager" />
+      </motion.div>
 
-        <motion.h1
-          className="proj__title"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {titleLines.map((line, idx) => (
-            idx === 0
-              ? <span key={idx}>{line}{titleLines.length > 1 && <br />}</span>
-              : <em key={idx} className="proj__title-em">{line}</em>
-          ))}
-        </motion.h1>
-
+      <header className="proj__caption">
+        <div>
+          <motion.p
+            className="proj__kicker"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Signature />
+            {project.kicker}
+          </motion.p>
+          <motion.h1
+            className="proj__title"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {titleLines.map((line, i) =>
+              i === 0 ? (
+                <span key={i}>{line}{titleLines.length > 1 && <br />}</span>
+              ) : (
+                <em key={i}>{line}</em>
+              )
+            )}
+          </motion.h1>
+          {project.intro && (
+            <p className="proj__intro">{project.intro}</p>
+          )}
+        </div>
         <motion.dl
-          className="proj__facts"
+          className="proj__meta"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
+          transition={{ duration: 0.28, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
         >
           {project.facts.map(([k, v]) => (
-            <div key={k} className="proj__fact">
+            <div key={k} className="proj__meta-item">
               <dt>{k}</dt>
-              <dd>{String(v).split('\n').map((l, i, arr) => <span key={i}>{l}{i < arr.length - 1 && <br />}</span>)}</dd>
+              <dd>
+                {String(v).split('\n').map((l, i, arr) => (
+                  <span key={i}>{l}{i < arr.length - 1 && <br />}</span>
+                ))}
+              </dd>
             </div>
           ))}
         </motion.dl>
-
-        {project.intro && (
-          <motion.p
-            className="proj__intro"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.55 }}
-          >
-            {project.intro}
-          </motion.p>
-        )}
       </header>
 
       {project.catalog ? (
-        <FybCatalog />
+        <div className="proj__gallery">
+          <FybCatalog />
+        </div>
       ) : project.shoots ? (
         <div className="proj__gallery">
           <MultiShoot shoots={project.shoots} name={project.tileTitle} />
@@ -86,9 +99,19 @@ export default function ProjectPage() {
 
       {project.video && !project.shoots && (
         <div className="proj__video">
-          <p className="proj__video-label">La vidéo</p>
+          <p className="proj__video-label">
+            <Signature />
+            La vidéo
+          </p>
           <figure className="proj__video-frame">
-            <video controls muted loop playsInline preload="metadata" poster={project.videoPoster}>
+            <video
+              controls
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={project.videoPoster}
+            >
               <source src={project.video} type="video/mp4" />
             </video>
           </figure>
@@ -103,15 +126,14 @@ export default function ProjectPage() {
       )}
 
       <footer className="proj__foot">
-        <Link to="/about#contact" className="proj__cta" data-cursor="Écrire">
+        <Link to="/about#contact" className="proj__cta">
           <span>Démarrer un projet</span>
           <span className="proj__cta-arrow">↗</span>
         </Link>
         {next && (
-          <Link to={`/projects/${next.slug}`} className="proj__next" data-cursor="Suivant">
+          <Link to={`/projects/${next.slug}`} className="proj__next">
             <span className="proj__next-label">Projet suivant</span>
             <span className="proj__next-name">{next.tileTitle}</span>
-            <span className="proj__next-arrow">→</span>
           </Link>
         )}
       </footer>

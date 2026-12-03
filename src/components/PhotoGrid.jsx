@@ -26,6 +26,7 @@ function Lightbox({ images, index, onClose, onNav, name }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -37,13 +38,10 @@ function Lightbox({ images, index, onClose, onNav, name }) {
         aria-label="Précédent"
         disabled={index === 0}
       >←</button>
-      <motion.img
+      <img
         key={src}
         src={src}
         alt={`${name} ${index + 1}`}
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4 }}
         onClick={(e) => e.stopPropagation()}
       />
       <button
@@ -91,16 +89,8 @@ export default function PhotoGrid({ images, name, columns = 3 }) {
               className="grid__btn"
               onClick={() => setLightbox(i)}
               aria-label={`Ouvrir photo ${i + 1}`}
-              data-cursor="Voir"
             >
-              <motion.span
-                className="grid__num"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </motion.span>
+              <span className="grid__num">{String(i + 1).padStart(2, '0')}</span>
               <img
                 src={src}
                 alt={`${name} ${String(i + 1).padStart(2, '0')}`}
