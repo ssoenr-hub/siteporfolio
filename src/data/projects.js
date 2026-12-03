@@ -180,53 +180,7 @@ export const projects = [
       '/assets/Athlete/Goran/DSC02388.jpg',
     ],
   },
-  {
-    slug: 'athlete-melina',
-    category: 'athletes',
-    title: 'Mélina\nChabot',
-    tileTitle: 'Mélina Chabot',
-    kicker: 'Athlètes · 2026',
-    facts: [
-      ['Catégorie', 'Athlètes'],
-      ['Type', 'Pack Photo'],
-      ['Lieu', 'Giga Arena\nBordeaux'],
-      ['Année', '2026'],
-    ],
-    intro: 'Portrait sportif de Mélina Chabot à la Giga Arena de Bordeaux. Cadrage net, lumière travaillée, rendu éditorial.',
-    cover: '/assets/Athlete/Melina%20Chabot/DSC01779.jpg',
-    gallery: [
-      '/assets/Athlete/Melina%20Chabot/DSC01779.jpg',
-      '/assets/Athlete/Melina%20Chabot/DSC01791.jpg',
-      '/assets/Athlete/Melina%20Chabot/DSC01794.jpg',
-      '/assets/Athlete/Melina%20Chabot/DSC01799.jpg',
-      '/assets/Athlete/Melina%20Chabot/DSC01873.jpg',
-    ],
-  },
-  {
-    slug: 'athlete-maevane',
-    category: 'athletes',
-    title: 'Maevane\nStellato',
-    tileTitle: 'Maevane Stellato',
-    kicker: 'Athlètes · 2026',
-    facts: [
-      ['Catégorie', 'Athlètes'],
-      ['Type', 'Pack Photo'],
-      ['Lieu', 'Fitness Park\nPoitiers'],
-      ['Année', '2026'],
-    ],
-    intro: 'Portrait sportif de Maevane Stellato au Fitness Park de Poitiers. Mouvement, posture, lumière étudiée.',
-    cover: '/assets/Athlete/Maevane%20Stellato/DSC02407.jpg',
-    gallery: [
-      '/assets/Athlete/Maevane%20Stellato/DSC02407.jpg',
-      '/assets/Athlete/Maevane%20Stellato/DSC02416.jpg',
-      '/assets/Athlete/Maevane%20Stellato/DSC02445.jpg',
-      '/assets/Athlete/Maevane%20Stellato/DSC02475.jpg',
-      '/assets/Athlete/Maevane%20Stellato/DSC02483.jpg',
-      '/assets/Athlete/Maevane%20Stellato/DSC02500.jpg',
-    ],
-  },
-
-  // NEW : Arthur Glapa
+  // Arthur Glapa
   {
     slug: 'athlete-arthur',
     category: 'athletes',
