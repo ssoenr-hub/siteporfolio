@@ -26,31 +26,23 @@ export default function ProjectPage() {
 
   return (
     <article className="proj">
-      <motion.div
-        className="proj__lead"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <img src={project.cover} alt={project.tileTitle} loading="eager" />
-      </motion.div>
+      <header className="proj__head">
+        <motion.p
+          className="proj__kicker"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Signature />
+          {project.kicker}
+        </motion.p>
 
-      <header className="proj__caption">
-        <div>
-          <motion.p
-            className="proj__kicker"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Signature />
-            {project.kicker}
-          </motion.p>
+        <div className="proj__head-grid">
           <motion.h1
             className="proj__title"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.28, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
           >
             {titleLines.map((line, i) =>
               i === 0 ? (
@@ -60,27 +52,30 @@ export default function ProjectPage() {
               )
             )}
           </motion.h1>
-          {project.intro && (
-            <p className="proj__intro">{project.intro}</p>
-          )}
+
+          <motion.aside
+            className="proj__side"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <dl className="proj__meta">
+              {project.facts.map(([k, v]) => (
+                <div key={k} className="proj__meta-item">
+                  <dt>{k}</dt>
+                  <dd>
+                    {String(v).split('\n').map((l, i, arr) => (
+                      <span key={i}>{l}{i < arr.length - 1 && <br />}</span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {project.intro && (
+              <p className="proj__intro">{project.intro}</p>
+            )}
+          </motion.aside>
         </div>
-        <motion.dl
-          className="proj__meta"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {project.facts.map(([k, v]) => (
-            <div key={k} className="proj__meta-item">
-              <dt>{k}</dt>
-              <dd>
-                {String(v).split('\n').map((l, i, arr) => (
-                  <span key={i}>{l}{i < arr.length - 1 && <br />}</span>
-                ))}
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
       </header>
 
       {project.catalog ? (

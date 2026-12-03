@@ -1295,3 +1295,143 @@ a { color: inherit; text-decoration: none; text-transform: none; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================
+   PROJECT HEAD (no banner, pure typo)
+   ============================================ */
+.proj__head {
+  padding: calc(var(--pad-y) * 1.4) var(--pad-x) var(--pad-y);
+  border-bottom: 1px solid var(--rule);
+}
+@media (max-width: 900px) {
+  .proj__head { padding: 56px 24px 32px; }
+}
+.proj__head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 32px;
+}
+@media (max-width: 900px) {
+  .proj__head-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+.proj__side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.proj__side .proj__meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.proj__side .proj__intro {
+  margin: 8px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  max-width: none;
+  font-size: 15px;
+  line-height: 1.6;
+}
+@media (min-width: 901px) {
+  .proj__side { position: sticky; top: 32px; }
+}
+
+/* ============================================
+   GATE V3 — epure, pas de photo
+   ============================================ */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: var(--bg);
+  overflow: hidden;
+}
+.gate__photo { display: none !important; }
+.gate__rules {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.gate__rule {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+.gate__rule--1 { left: 25%; }
+.gate__rule--2 { left: 75%; }
+@media (max-width: 760px) {
+  .gate__rule--1 { left: 18%; }
+  .gate__rule--2 { left: 82%; }
+}
+
+.gate__title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 50%;
+}
+@media (max-width: 900px) {
+  .gate__title-wrap { max-width: 100%; }
+}
+.gate__kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.gate__tag {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 300;
+  font-variation-settings: 'opsz' 100, 'SOFT' 100;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 36ch;
+}
+.gate__tag em {
+  font-style: italic;
+  color: var(--tungsten);
+}
+
+.gate__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  min-width: 260px;
+}
+@media (max-width: 760px) {
+  .gate__right { align-items: flex-start; }
+}
+.gate__hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+  margin: 0;
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+@media (max-width: 760px) {
+  .gate__hint { text-align: left; }
+}
+
+.gate__foot {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+  letter-spacing: 0.02em;
+}
