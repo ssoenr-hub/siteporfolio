@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Signature from '../components/Signature';
-import { projects, categories, getByCategory } from '../data/projects';
+import { categories, getByCategory } from '../data/projects';
 
 function Card({ project, index }) {
   return (
@@ -27,8 +27,10 @@ function CatSection({ cat, index }) {
   const projs = getByCategory(cat.id);
   if (!projs.length) return null;
 
-  const lead = projs[0];
-  const rest = projs.slice(1);
+  // Grid columns adapt to project count
+  let gridClass = 'home-cat__grid home-cat__grid--three';
+  if (projs.length <= 2) gridClass = 'home-cat__grid home-cat__grid--two';
+  else if (projs.length === 4) gridClass = 'home-cat__grid home-cat__grid--four';
 
   return (
     <motion.section
@@ -50,31 +52,11 @@ function CatSection({ cat, index }) {
         </p>
       </header>
 
-      <Link to={`/projects/${lead.slug}`} className="home-cat__lead">
-        <div className="home-cat__lead-media">
-          <img
-            src={lead.cover}
-            alt={lead.tileTitle}
-            loading="lazy"
-            onError={(e) => { e.target.style.display = 'none'; }}
-          />
-          <div className="home-cat__lead-overlay">
-            <p className="home-cat__lead-num">01</p>
-            <div className="home-cat__lead-foot">
-              <h3 className="home-cat__lead-title">{lead.tileTitle}</h3>
-              <span className="home-cat__lead-arrow">↗</span>
-            </div>
-          </div>
-        </div>
-      </Link>
-
-      {rest.length > 0 && (
-        <div className={`home-cat__grid ${rest.length <= 1 ? 'home-cat__grid--two' : ''}`}>
-          {rest.map((p, i) => (
-            <Card key={p.slug} project={p} index={i + 1} />
-          ))}
-        </div>
-      )}
+      <div className={gridClass}>
+        {projs.map((p, i) => (
+          <Card key={p.slug} project={p} index={i} />
+        ))}
+      </div>
     </motion.section>
   );
 }
